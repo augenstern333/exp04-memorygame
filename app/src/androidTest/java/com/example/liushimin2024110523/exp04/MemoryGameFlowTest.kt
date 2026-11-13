@@ -24,21 +24,30 @@ import org.hamcrest.Matcher
 import org.hamcrest.TypeSafeMatcher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Before
+import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
 
 /** Public user flows; assertions use visible state rather than controller internals. */
 @RunWith(AndroidJUnit4::class)
 class MemoryGameFlowTest {
+    @Before
+    @After
+    fun clearSavedData() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        listOf("profile.bin", "game-2.bin", "game-3.bin").forEach { context.deleteFile(it) }
+    }
     @Test
-    fun savedProfileReturnsToHomeAndSurvivesRecreation() {
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+    fun savedProfileReturnsToHomeAndSurvivesRelaunch() {
+        ActivityScenario.launch(MainActivity::class.java).use {
             onView(withId(R.id.btn_edit_info)).perform(reveal(), click())
             onView(withId(R.id.et_name)).perform(reveal(), replaceText("林见微"), closeSoftKeyboard())
             onView(withId(R.id.btn_save)).perform(reveal(), click())
             onView(withId(R.id.tv_name)).check(matches(withText("林见微")))
 
-            scenario.recreate()
+        }
+        ActivityScenario.launch(MainActivity::class.java).use {
             onView(withId(R.id.tv_name)).check(matches(withText("林见微")))
         }
     }
@@ -79,8 +88,9 @@ class MemoryGameFlowTest {
     }
 
     @Test
-    fun aFlippedCardAndScoreSurviveGameActivityRecreation() {
-        ActivityScenario.launch(MemoryGameActivity::class.java).use { scenario ->
+    fun aFlippedCardAndScoreSurviveGameFragmentRecreation() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            onView(withText(R.string.tab_three_cards)).perform(click())
             var startingScore = ""
             var flippedScore = ""
             var hiddenDescription = ""
@@ -139,6 +149,33 @@ class MemoryGameFlowTest {
             onView(withText(R.string.about_title)).perform(click())
             onView(withText(R.string.about_message)).check(matches(withText(R.string.about_message)))
             onView(withText(R.string.got_it)).perform(click())
+        }
+    }
+
+    @Test
+    fun gameModesKeepIndependentProgressAcrossRelaunch() {
+        val firstCard = withId(R.id.grid_cards)
+        var twoCardDescription = ""
+        ActivityScenario.launch(MainActivity::class.java).use {
+            onView(withText(R.string.tab_two_cards)).perform(click())
+            onView(withId(R.id.tv_pairs)).check(matches(withText("0 / 12")))
+            onView(firstCard).perform(clickFirstCard()).check { view, error ->
+                if (error != null) throw error
+                twoCardDescription = (view as RecyclerView).getChildAt(0).contentDescription.toString()
+            }
+            onView(withText(R.string.tab_three_cards)).perform(click())
+            onView(withId(R.id.tv_pairs)).check(matches(withText("0 / 8")))
+            onView(firstCard).check { view, error ->
+                if (error != null) throw error
+                assertNotEquals(twoCardDescription, (view as RecyclerView).getChildAt(0).contentDescription.toString())
+            }
+        }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            onView(withText(R.string.tab_two_cards)).perform(click())
+            onView(firstCard).check { view, error ->
+                if (error != null) throw error
+                assertEquals(twoCardDescription, (view as RecyclerView).getChildAt(0).contentDescription.toString())
+            }
         }
     }
 

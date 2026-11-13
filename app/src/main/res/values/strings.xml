@@ -48,7 +48,7 @@
     <string name="best_caption">每一次专注，都值得刷新纪录</string>
     <string name="score_unit">分</string>
     <string name="profile_caption">你的游戏名片</string>
-    <string name="home_footer">24 张牌 · 8 组配对 · 随时再来一局</string>
+    <string name="home_footer">24 张牌 · 两种玩法 · 支持续玩</string>
     <string name="profile_intro">让每一次好成绩，都有你的名字。</string>
     <string name="form_required_note">姓名和学号为必填项，其余信息可选填。</string>
     <string name="form_hobby_note">可以选择多个你喜欢的选项</string>
@@ -68,7 +68,7 @@
     <string name="game_ready">先翻开一张，记住它的花色</string>
     <string name="game_pick_second">已翻开 1 张，再找两张相同花色</string>
     <string name="game_match">配对成功，+10 分</string>
-    <string name="game_mismatch">三张花色不同，−2 分。记住它们的位置</string>
+    <string name="game_mismatch">花色不同，−2 分。记住它们的位置</string>
     <string name="game_won_status">全部配对完成，做得不错！</string>
     <string name="game_no_pairs">本局已无可配对的牌</string>
     <string name="game_win">全部配对完成</string>
@@ -105,5 +105,14 @@
     <string name="extra_high_score">extra_high_score</string>
     <string name="game_pick_third">已翻开 2 张，继续寻找第三张同花色</string>
     <string name="about_title">关于</string>
-    <string name="about_message">刘胜敏2024110523\n实验五 · RecyclerView 翻牌游戏\n\n基于实验四，使用 MVC、RecyclerView 和自定义卡牌视图实现。每局 24 张牌，三张同花色配为一组。支持横竖屏切换、重新开始和分数回传。</string>
+    <string name="about_message">刘胜敏2024110523\n实验六 · 多 Fragment 应用\n个人资料与两种翻牌模式支持退出后恢复。</string>
+    <string name="tab_profile">个人信息</string>
+    <string name="tab_two_cards">两张牌</string>
+    <string name="tab_three_cards">三张牌</string>
+    <string name="mode_subtitle">每次找齐 %1$d 张同花色牌</string>
+    <string name="mode_rule">%1$d 张同花 +10 分 · 翻错 −2 分</string>
+    <string name="mode_board">%1$d 张牌，每组翻开 %2$d 张同花色牌</string>
+    <string name="mode_rules">每局 %1$d 张牌。每次翻开 %2$d 张，同花色加 10 分，花色不同扣 2 分并盖回。全部 %3$d 组配对后结算。已配对牌不可再次选择，退出后可以继续。</string>
+    <string name="mode_pick_second">已翻开 1 张，还需找 %1$d 张同花色牌</string>
+    <string name="save_failed">保存失败，请重试</string>
 </resources>

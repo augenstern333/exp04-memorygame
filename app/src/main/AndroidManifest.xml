@@ -28,11 +28,6 @@
             android:name=".EditInfoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
-        <!-- 翻牌游戏 Activity -->
-        <activity
-            android:name=".MemoryGameActivity"
-            android:exported="false" />
     </application>
 
 </manifest>

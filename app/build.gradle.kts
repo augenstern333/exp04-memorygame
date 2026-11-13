@@ -9,7 +9,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.liushimin2024110523.exp04"
+        applicationId = "com.example.liushimin2024110523.exp04.frag"
         minSdk = 29
         targetSdk = 37
         versionCode = 1

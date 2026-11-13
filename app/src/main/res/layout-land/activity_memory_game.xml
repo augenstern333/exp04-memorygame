@@ -12,14 +12,14 @@
                 <ImageButton android:id="@+id/btn_back" android:layout_width="48dp" android:layout_height="48dp"
                     android:background="@drawable/bg_icon_button" android:src="@drawable/ic_back" android:contentDescription="@string/btn_back" />
                 <TextView style="@style/Text.Memory.Section" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp" android:text="@string/title_memory_game" />
+                    android:layout_marginStart="10dp" android:id="@+id/tv_game_title" android:text="@string/title_memory_game" />
                 <ImageButton android:id="@+id/btn_rules" android:layout_width="48dp" android:layout_height="48dp"
                     android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_info" android:contentDescription="@string/game_rules_button" />
             </LinearLayout>
             <TextView style="@style/Text.Memory.Title" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="10dp" android:textSize="16sp" android:text="@string/game_subtitle" />
+                android:layout_marginTop="10dp" android:textSize="16sp" android:id="@+id/tv_game_subtitle" android:text="@string/game_subtitle" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
-                android:text="@string/game_rule" android:textColor="@color/ink_secondary" android:textSize="10sp" />
+                android:id="@+id/tv_game_rule" android:text="@string/game_rule" android:textColor="@color/ink_secondary" android:textSize="10sp" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
                 android:orientation="horizontal" android:background="@drawable/bg_surface" android:padding="12dp" android:gravity="center_vertical">
                 <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
